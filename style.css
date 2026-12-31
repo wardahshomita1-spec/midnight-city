@@ -101,7 +101,7 @@ nav{position:fixed;right:10px;top:96px;display:grid;padding:6px}nav button{backg
   bottom: 0;
   width: 55vw;
   height: 55vh;
-  z-index: 4;
+  z-index: 1;
   touch-action: none;
 }
 
