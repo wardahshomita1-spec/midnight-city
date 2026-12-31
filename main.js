@@ -136,7 +136,6 @@ function settings() {
   }
 }
 
-}
 const openPhoto = () => photobooth(modal('Photobooth'), () => complete('photo'))
 const menu = {
   explore: () => { close(); talk('Wardah', save.done.length === 4 ? 'Semua kenangan lengkap! Buka kejutannya di daftar misi.' : `Ayo ke ${PLACES.find(p => !save.done.includes(p.id)).name}! Ikuti panah kuning, ya.`) },
