@@ -5,7 +5,7 @@ lagu.volume = 0.4
 
 const tombol = document.createElement('button')
 tombol.className = 'btn'
-tombol.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:6'
+tombol.style.cssText = 'position:fixed;right:10px;bottom:100px;z-index:6'
 const label = () => tombol.textContent = lagu.paused ? '♪ Putar lagu' : '♪ Jeda lagu'
 lagu.onplay = lagu.onpause = label
 label()
