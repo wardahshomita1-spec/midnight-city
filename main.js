@@ -98,11 +98,45 @@ function shop() {
   const b = modal('Toko Hadiah', `<p>Koinmu: ${save.coins}. Barang yang dibeli muncul di hadiah akhir.</p>` + SHOP.map(([id,n,c]) => `<button class="btn" data-id="${id}" ${save.items.includes(id)||save.coins<c?'disabled':''}>${n} (${save.items.includes(id)?'dimiliki':c+' koin'})</button>`).join(''))
   b.querySelectorAll('[data-id]').forEach(el => el.onclick = () => { const s = SHOP.find(s => s[0] === el.dataset.id); save.coins -= s[2]; save.items.push(s[0]); store(); beep(760); shop() })
 }
+
 function settings() {
-  const b = modal('Pengaturan', `<button class="btn" id="snd">Efek suara: ${save.sound?'nyala':'mati'}</button><button class="btn" id="reset">Ulangi dari awal</button>`)
-  b.querySelector('#snd').onclick = () => { save.sound = !save.sound; store(); settings() }
+  const b = modal('Pengaturan', `
+    <button class="btn" id="snd">Efek suara: ${save.sound?'nyala':'mati'}</button>
+    <button class="btn" id="music">♪ ${lagu.paused ? 'Putar lagu' : 'Jeda lagu'}</button>
+    <button class="btn" id="reset">Ulangi dari awal</button>
+  `)
+
+  b.querySelector('#snd').onclick = () => {
+    save.sound = !save.sound
+    store()
+    settings()
+  }
+
+  b.querySelector('#music').onclick = () => {
+    if (lagu.paused) {
+      lagu.play().catch(() => {})
+    } else {
+      lagu.pause()
+    }
+    settings()
+  }
+
   let sure = false
-  b.querySelector('#reset').onclick = e => { if (!sure) { sure = true; e.target.textContent = 'Klik lagi untuk menghapus progress'; return } save = fresh(); P.x = 240; P.y = 140; trail.length = 0; store(); close() }
+  b.querySelector('#reset').onclick = e => {
+    if (!sure) {
+      sure = true
+      e.target.textContent = 'Klik lagi untuk menghapus progress'
+      return
+    }
+    save = fresh()
+    P.x = 240
+    P.y = 140
+    trail.length = 0
+    store()
+    close()
+  }
+}
+
 }
 const openPhoto = () => photobooth(modal('Photobooth'), () => complete('photo'))
 const menu = {
