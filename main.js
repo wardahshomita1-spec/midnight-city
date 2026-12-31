@@ -26,7 +26,11 @@ document.querySelector('#app').innerHTML = `
 <nav class="panel">${[['explore','▶ Jelajahi Kota'],['shop','⌂ Toko'],['photo','◉ Photobooth'],['settings','⚙ Pengaturan'],['exit','⇥ Keluar']].map(([a,t])=>`<button data-a="${a}">${t}</button>`).join('')}</nav>
 <div class="panel quest" id="quest"></div>
 <button id="act" class="panel" hidden></button>
-<div id="pad">${[['arrowup','▲'],['arrowleft','◀'],['arrowdown','▼'],['arrowright','▶']].map(([k,t])=>`<button data-k="${k}" aria-label="${k}">${t}</button>`).join('')}</div>
+<div id="joystick-zone">
+  <div id="joystick">
+    <div id="stick"></div>
+  </div>
+</div>
 <div class="help">WASD / panah: jalan · E: interaksi</div>
 <section id="talk" class="panel" hidden><canvas width="26" height="24"></canvas><div><b></b><p></p><div class="choices"></div></div></section>
 <div id="modal" hidden><div class="panel"><button class="x" aria-label="Tutup">×</button><h2></h2><div class="body"></div></div></div>
@@ -133,10 +137,75 @@ addEventListener('keydown', e => {
 })
 addEventListener('keyup', e => keys[e.key.toLowerCase()] = false)
 addEventListener('blur', () => { for (const k in keys) keys[k] = false })
-document.querySelectorAll('[data-k]').forEach(b => {
-  b.onpointerdown = () => keys[b.dataset.k] = true
-  b.onpointerup = b.onpointerleave = b.onpointercancel = () => keys[b.dataset.k] = false
+const zone = $('#joystick-zone')
+const joystick = $('#joystick')
+const stick = $('#stick')
+
+let joyPointer = null
+let joyX = 0
+let joyY = 0
+
+function resetJoystick() {
+  joyPointer = null
+  joyX = 0
+  joyY = 0
+  joystick.style.display = 'none'
+  stick.style.transform = 'translate(-50%, -50%)'
+
+  keys.arrowup = false
+  keys.arrowdown = false
+  keys.arrowleft = false
+  keys.arrowright = false
+}
+
+zone.addEventListener('pointerdown', e => {
+  if (!$('#modal').hidden || !$('#title').hidden || !$('#talk').hidden) return
+
+  joyPointer = e.pointerId
+  zone.setPointerCapture(e.pointerId)
+
+  const rect = zone.getBoundingClientRect()
+  joyX = e.clientX - rect.left
+  joyY = e.clientY - rect.top
+
+  joystick.style.display = 'block'
+  joystick.style.left = `${joyX}px`
+  joystick.style.top = `${joyY}px`
+
+  e.preventDefault()
 })
+
+zone.addEventListener('pointermove', e => {
+  if (e.pointerId !== joyPointer) return
+
+  const rect = joystick.getBoundingClientRect()
+  const centerX = rect.left + rect.width / 2
+  const centerY = rect.top + rect.height / 2
+
+  let dx = e.clientX - centerX
+  let dy = e.clientY - centerY
+
+  const distance = Math.hypot(dx, dy)
+  const max = 38
+
+  if (distance > max) {
+    dx = dx / distance * max
+    dy = dy / distance * max
+  }
+
+  stick.style.transform =
+    `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`
+
+  keys.arrowleft = dx < -12
+  keys.arrowright = dx > 12
+  keys.arrowup = dy < -12
+  keys.arrowdown = dy > 12
+
+  e.preventDefault()
+})
+
+zone.addEventListener('pointerup', resetJoystick)
+zone.addEventListener('pointercancel', resetJoystick)
 $('#act').onclick = interact
 $('#title button').onclick = () => { $('#title').hidden = true; beep(660); talk('Wardah', 'Kota ini… terlihat indah di malam hari, ya? Ada empat tempat yang mau kudatangi bareng kamu.') }
 
