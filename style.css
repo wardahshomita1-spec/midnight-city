@@ -20,7 +20,6 @@ nav{position:fixed;right:10px;top:96px;display:grid;padding:6px}nav button{backg
 .photo{width:min(360px,100%);border-radius:4px}.gift{font-size:64px}
 .spark{position:absolute;bottom:0;width:6px;height:6px;background:#ffe38a;animation:up 2.4s infinite;pointer-events:none}@keyframes up{to{transform:translateY(-420px);opacity:0}}
 #title{background:#0b0f2699;align-content:center}#title h1{font-size:clamp(40px,9vw,80px);margin:0;color:#e4dcff;text-shadow:4px 4px #3b3f7a}
-#pad{display:none}
 @media(max-width:700px),(pointer:coarse){
  .card{padding:3px 6px 3px 3px;font-size:12px}.card canvas{width:34px;height:32px}.clock{padding:4px 6px;font-size:11px}.clock b{font-size:15px}header{gap:5px;left:5px;right:5px}
  nav{top:66px;left:5px;right:5px;grid-auto-flow:column;padding:3px;font-size:11px}nav button{padding:5px 2px;text-align:center}.quest{top:112px;left:5px;font-size:12px}.quest span{display:none}.help{display:none}
@@ -93,4 +92,41 @@ nav{position:fixed;right:10px;top:96px;display:grid;padding:6px}nav button{backg
     left: 6px;
     padding: 6px 10px;
   }
+}
+
+/* DYNAMIC JOYSTICK */
+#joystick-zone {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 55vw;
+  height: 55vh;
+  z-index: 4;
+  touch-action: none;
+}
+
+#joystick {
+  display: none;
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(190, 200, 255, 0.16);
+  border: 2px solid rgba(210, 220, 255, 0.55);
+  box-shadow: 0 0 20px #aabaff22;
+  pointer-events: none;
+}
+
+#stick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #c3c8ff;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 12px #0005;
 }
