@@ -1,0 +1,29 @@
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;overflow:hidden;background:#161b3c;color:#ecebff;font:16px 'Pixelify Sans',monospace;user-select:none;touch-action:none}
+canvas{image-rendering:pixelated}#view{position:fixed;inset:0}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #ffe38a}
+.panel{background:#232a55ee;border:2px solid #c3c8ff;border-radius:10px;box-shadow:inset 0 0 0 2px #161b3c,0 4px 0 #0006}
+header{position:fixed;top:10px;left:10px;right:10px;display:flex;gap:10px;align-items:start;pointer-events:none}
+.card{display:flex;gap:8px;padding:6px 12px 6px 6px}.card canvas{width:58px;height:54px;background:#7f86bc;border-radius:5px}.card div{display:grid}.hearts{color:#d9c5ff;letter-spacing:2px}
+.clock{margin-left:auto;padding:8px 14px;text-align:center;display:grid}.clock b{font-size:24px}
+nav{position:fixed;right:10px;top:96px;display:grid;padding:6px}nav button{background:none;border:0;text-align:left;padding:6px 12px;border-radius:5px}nav button:hover{background:#4a5492}
+.quest{position:fixed;left:10px;top:96px;display:grid;padding:8px 12px;font-size:14px}
+.help{position:fixed;left:12px;bottom:6px;font-size:13px;text-shadow:1px 1px #000}
+#act{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);padding:10px 18px;white-space:nowrap}
+#talk{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);width:min(720px,calc(100% - 20px));display:flex;gap:14px;padding:10px;z-index:2}
+#talk>canvas{width:104px;height:96px;background:#8f94cc;border-radius:6px;flex:none}#talk p{margin:6px 0;font-size:18px}
+.btn{background:#4a5492;border:2px solid #c3c8ff;border-radius:7px;padding:7px 14px;margin:4px}.btn:disabled{opacity:.45;cursor:default}
+#modal,#title{position:fixed;inset:0;background:#0b0f26cc;display:grid;place-items:center;z-index:5;padding:14px;text-align:center}
+#modal .panel{position:relative;width:min(460px,100%);max-height:90vh;overflow:auto;padding:18px}.x{position:absolute;right:8px;top:8px;background:none;border:0;font-size:24px}
+.note{white-space:pre-line;line-height:1.5;background:#161b3c;padding:12px;border-radius:8px}
+.field{position:relative;height:220px;background:#161b3c;border-radius:8px}.star{position:absolute;font-size:30px;color:#ffe38a;background:none;border:0}
+.photo{width:min(360px,100%);border-radius:4px}.gift{font-size:64px}
+.spark{position:absolute;bottom:0;width:6px;height:6px;background:#ffe38a;animation:up 2.4s infinite;pointer-events:none}@keyframes up{to{transform:translateY(-420px);opacity:0}}
+#title{background:#0b0f2699;align-content:center}#title h1{font-size:clamp(40px,9vw,80px);margin:0;color:#e4dcff;text-shadow:4px 4px #3b3f7a}
+#pad{display:none}
+@media(max-width:700px),(pointer:coarse){
+ .card{padding:3px 6px 3px 3px;font-size:12px}.card canvas{width:34px;height:32px}.clock{padding:4px 6px;font-size:11px}.clock b{font-size:15px}header{gap:5px;left:5px;right:5px}
+ nav{top:66px;left:5px;right:5px;grid-auto-flow:column;padding:3px;font-size:11px}nav button{padding:5px 2px;text-align:center}.quest{top:112px;left:5px;font-size:12px}.quest span{display:none}.help{display:none}
+ #pad{display:grid;grid-template-columns:repeat(3,50px);gap:4px;position:fixed;left:10px;bottom:14px}#pad button{height:46px;background:#232a55dd;border:2px solid #c3c8ff;border-radius:8px;touch-action:none}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1;grid-row:2}
+ #act{left:auto;right:10px;bottom:40px;transform:none;font-size:13px}#talk{bottom:120px;font-size:14px}#talk>canvas{width:60px;height:56px}#talk p{font-size:15px}
+}
