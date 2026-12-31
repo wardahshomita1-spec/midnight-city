@@ -1,8 +1,7 @@
 import './style.css'
 import { W, H, PLACES, LAMPS, BENCHES, drawCity, drawPerson } from './art.js'
 import { activities, photobooth } from './games.js'
-import './audio.js'
-
+import { lagu } from './audio.js'
 const KEY = 'midnight-city-v2'
 // UBAH ISI SURAT DAN PESAN DI SINI
 const PIECES = {
